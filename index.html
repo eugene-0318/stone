@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+                @font-face {
+    font-family: 'GounBatang';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/GowunBatang-Regular.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'GounBatang';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/GowunBatang-Bold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+}
+
+                body{font-family: 'GounBatang';text-align: center; align-content: center; background: url(bg.jpg); background-size: cover; color: black; position: relative; width: 800px; margin: auto;}
+                h1{font-weight: 700; font-size: 50px; padding: 30px 0px; width: 600px; text-align: center; margin: auto;}
+                p{font-size: 20px; }
+                section{width: 600px; border-radius: 60px; text-align: center; align-content: center; margin: auto; background: white;}
+                input{text-align: center; align-content: center; }
+                div{text-align: center; align-content: center; padding-bottom: 50px;}
+                .name{font-size: 25px; font-weight: 700;}
+                .master{font-size: 20px; font-weight: normal;}
+                .date{font-size: 20px; font-weight: normal;}
+                .input{font-size: 15px; font-family: 'GounBatang'; color: gray;}
+        </style>
+        <title></title>
+</head>
+<body>
+        <section>
+<h1>반려 돌 꾸미기</h1>
+<p>모자와 눈을 눌러 외형을 바꿔 보아요.</p>
+<img src="stone.png" style="padding-top: 80px;">
+<div style="position: absolute; top: 460px; left: 310px;">
+        <img id="eyes" src="1.png">
+<script>
+let eyesNumber = 1;
+
+eyes.onclick = function(){
+        eyesNumber ++;
+        if(eyesNumber == 4){
+                eyesNumber = 1;
+        }
+        eyes.src = eyesNumber + ".png";
+}
+</script>
+</div>
+<div style="position: absolute; top: 240px; left: 370px;">
+        <img id="hat" src="4.png">
+<script>
+let hatNumber = 4;
+
+hat.onclick = function(){
+        hatNumber ++ ;
+        if(hatNumber == 8){
+                hatNumber = 4;
+        }
+        hat.src = hatNumber + ".png";
+}
+</script>
+</div>
+<div>
+      <p class="name" id="n"> </p>
+      <p class="master" id="master"> </p>
+      <p class="date" id="date"> </p>
+
+</div>
+
+<input id="t" type="text" value="이름" class="input">
+<input id="tt" type="text" value="반려인 성명" class="input">
+<input id="c" type="color" value="#0000ff" class="input">
+<input id="d" type="date" value="2025-09-25" class="input">
+<div id="monitor" style="font-size: 25px;">
+<script>
+const tInput = document.getElementById("t");
+const nameEl = document.getElementById("name");
+
+        t.oninput = function(){
+                n.innerHTML = "이름 : " + t.value;
+        }
+        tt.oninput = function(){
+                master.innerHTML = "반려인 : " + tt.value;
+        }
+        c.oninput = function(){
+                console.log("c.value");
+                document.body.style.color = c.value;
+        }
+        d.onchange = function(){
+                date.innerHTML = "입양 날짜 :" + d.value;
+        }        
+</script>
+</div>
+
+</section>
+</body>
+</html>
